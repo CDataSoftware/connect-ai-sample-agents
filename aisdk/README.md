@@ -53,7 +53,7 @@ dependency, edit its range in `package.json` and regenerate the lock from scratc
 
 ```bash
 rm -rf node_modules package-lock.json
-npm install --package-lock-only --before=2026-10-22T00:00:00Z
+npm install --package-lock-only --before=2026-12-23T00:00:00Z
 ```
 
 `--before` skips releases less than a week old: set it to a date a week ago. Delete

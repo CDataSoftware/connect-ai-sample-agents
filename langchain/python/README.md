@@ -70,12 +70,13 @@ pip rejects entries without hashes. To add, remove, or upgrade a dependency, edi
 `requirements.in` and regenerate the lock with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv pip compile requirements.in --universal --python-version 3.10 --generate-hashes \
-  --exclude-newer 2026-10-22T00:00:00Z \
+uv pip compile requirements.in --upgrade --universal --python-version 3.10 --generate-hashes \
+  --exclude-newer 2026-12-23T00:00:00Z \
   -o requirements.txt
 ```
 
-`--universal` keeps one lock valid on Windows, macOS, and Linux, `--python-version 3.10`
+`--upgrade` moves the transitive packages to their newest allowed versions; without it uv
+keeps every version already in `requirements.txt`. `--universal` keeps one lock valid on Windows, macOS, and Linux, `--python-version 3.10`
 resolves for the oldest supported Python, and `--exclude-newer` skips releases less than a
 week old: set it to a date a week ago. Then run `pip install -r requirements.txt` again.
 
