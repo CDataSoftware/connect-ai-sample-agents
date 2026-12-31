@@ -63,17 +63,18 @@ pip rejects entries without hashes. To add, remove, or upgrade a dependency, edi
 `requirements.in` and regenerate the lock with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv pip compile requirements.in --universal --python-version 3.11 --generate-hashes \
-  --exclude-newer 2026-10-22T00:00:00Z \
-  --exclude-newer-package google-adk=2026-10-24T00:00:00Z \
+uv pip compile requirements.in --upgrade --universal --python-version 3.11 --generate-hashes \
+  --exclude-newer 2026-12-23T00:00:00Z \
   -o requirements.txt
 ```
 
-`--universal` keeps one lock valid on Windows, macOS, and Linux, `--python-version 3.11`
-resolves for the oldest supported Python, and `--exclude-newer` skips releases less than a
-week old: set it to a date a week ago. `--exclude-newer-package` exempts `google-adk`,
-whose pinned 2.13.0 was released after that cutoff; drop it once the cutoff passes
-2026-10-24. Then run `pip install -r requirements.txt` again.
+`--upgrade` moves the transitive packages to their newest allowed versions; without it uv
+keeps every version already in `requirements.txt`. uv leaves `--upgrade` out of the command
+it records at the top of `requirements.txt`, so copy the command from this README, not from
+that header. `--universal` keeps one lock valid on
+Windows, macOS, and Linux, `--python-version 3.11` resolves for the oldest supported Python,
+and `--exclude-newer` skips releases less than a week old: set it to a date a week ago. Then
+run `pip install -r requirements.txt` again.
 
 ## Customizing
 

@@ -59,13 +59,10 @@ dependency, edit its range in `package.json` and regenerate the lock from scratc
 
 ```bash
 rm -rf node_modules package-lock.json
-npm install --package-lock-only --before=2026-10-22T00:00:00Z
-npm update body-parser --package-lock-only
+npm install --package-lock-only --before=2026-12-23T00:00:00Z
 ```
 
-`--before` skips releases less than a week old: set it to a date a week ago. The last
-command exempts `body-parser`, lifting it to the 2.4.0 security fix released after that
-cutoff; drop it once the cutoff passes 2026-10-23. Delete `node_modules` first, or npm
+`--before` skips releases less than a week old: set it to a date a week ago. Delete `node_modules` first, or npm
 records what's already installed instead of resolving from the registry. Commit the new
 `package-lock.json`. Use `npm ci` instead of `npm install` when you want the install to fail
 rather than change the lock.
