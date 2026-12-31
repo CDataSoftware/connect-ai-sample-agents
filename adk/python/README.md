@@ -69,7 +69,9 @@ uv pip compile requirements.in --upgrade --universal --python-version 3.11 --gen
 ```
 
 `--upgrade` moves the transitive packages to their newest allowed versions; without it uv
-keeps every version already in `requirements.txt`. `--universal` keeps one lock valid on
+keeps every version already in `requirements.txt`. uv leaves `--upgrade` out of the command
+it records at the top of `requirements.txt`, so copy the command from this README, not from
+that header. `--universal` keeps one lock valid on
 Windows, macOS, and Linux, `--python-version 3.11` resolves for the oldest supported Python,
 and `--exclude-newer` skips releases less than a week old: set it to a date a week ago. Then
 run `pip install -r requirements.txt` again.
